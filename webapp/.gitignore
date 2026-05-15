@@ -1,0 +1,7 @@
+.eslintcache
+.nyc_output
+coverage
+junit.xml
+node_modules
+playwright/.cache
+test-results

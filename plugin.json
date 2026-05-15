@@ -1,0 +1,72 @@
+{
+    "id": "com.mattermost.screen-flash-alert",
+    "name": "Screen Flash Alert",
+    "description": "Flashes the screen on notifications — for SOC operations centers and high-noise environments where audio alerts are missed.",
+    "homepage_url": "https://github.com/MattermostFederal/mattermost-plugin-screen-flash",
+    "support_url": "https://github.com/MattermostFederal/mattermost-plugin-screen-flash/issues",
+    "icon_path": "assets/icon.svg",
+    "version": "1.0.0",
+    "min_server_version": "11.3.0",
+    "server": {
+        "executables": {
+            "linux-amd64": "server/dist/plugin-linux-amd64",
+            "linux-arm64": "server/dist/plugin-linux-arm64",
+            "darwin-amd64": "server/dist/plugin-darwin-amd64",
+            "darwin-arm64": "server/dist/plugin-darwin-arm64"
+        }
+    },
+    "webapp": {
+        "bundle_path": "webapp/dist/main.js"
+    },
+    "settings_schema": {
+        "header": "Configure screen flash alert behaviour for your Mattermost deployment.",
+        "footer": "Designed for SOC operations centers and high-noise environments.",
+        "settings": [
+            {
+                "key": "FlashColor",
+                "display_name": "Flash Color",
+                "type": "text",
+                "help_text": "CSS color value for the flash overlay. Use any valid CSS color: hex (#ffffff), rgb(255,255,255), or named colors. Try red (#ff0000) for urgent SOC alerts.",
+                "placeholder": "#ffffff",
+                "default": "#ffffff"
+            },
+            {
+                "key": "FlashCount",
+                "display_name": "Number of Flashes",
+                "type": "number",
+                "help_text": "How many times the screen flashes per notification (1–10). Default: 3.",
+                "placeholder": "3",
+                "default": 3
+            },
+            {
+                "key": "FlashDuration",
+                "display_name": "Flash Duration (ms)",
+                "type": "number",
+                "help_text": "Duration of each individual flash in milliseconds (50–500). Lower values are more urgent. Default: 150.",
+                "placeholder": "150",
+                "default": 150
+            },
+            {
+                "key": "FlashOnDirectMessages",
+                "display_name": "Flash on Direct Messages",
+                "type": "bool",
+                "help_text": "Enable screen flash for direct messages and group messages.",
+                "default": true
+            },
+            {
+                "key": "FlashOnMentions",
+                "display_name": "Flash on @Mentions",
+                "type": "bool",
+                "help_text": "Enable screen flash when you are @mentioned in any channel.",
+                "default": true
+            },
+            {
+                "key": "FlashWhenFocused",
+                "display_name": "Flash When Window is Active",
+                "type": "bool",
+                "help_text": "Flash even when the Mattermost window is already in focus. Recommended for SOC environments where operators may be looking at other monitors.",
+                "default": false
+            }
+        ]
+    }
+}
